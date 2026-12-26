@@ -80,6 +80,13 @@
   .track img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; margin-bottom: 20px; }
   .track h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.7rem; color: var(--rose); }
   .track p { color: var(--muted); font-size: .85rem; letter-spacing: .05em; margin: 4px 0 18px; }
+  .plats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plat {
+    padding: 7px 13px; border: 1px solid var(--line); color: var(--text); text-decoration: none;
+    font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; transition: all .2s;
+  }
+  .plat:hover { border-color: var(--gold); color: var(--gold); }
+  .plat:first-child { border-color: rgba(29, 185, 84, .6); }
   .btn-sp {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
     background: #1db954; color: #04110a; text-decoration: none; font-weight: 500;
@@ -152,8 +159,35 @@
   // Pon aquí el link de Spotify de cada canción (formato https://open.spotify.com/track/...).
   // Mientras esté vacío, el botón aparece deshabilitado.
   const TRACKS = [
-    { title: 'Amiga Perfecta', cover: 'img/amiga-perfecta.jpg', spotify: 'https://open.spotify.com/track/2eXzbWWdRkjVzj1Hb36mik' },
-    { title: 'Bailando en el Lujo', cover: 'img/bailando-en-el-lujo.jpg', spotify: '', url: 'https://ditto.fm/bailando-en-el-lujo' },
+    {
+      title: 'Amiga Perfecta',
+      cover: 'img/amiga-perfecta.jpg',
+      links: [
+        { name: 'Spotify', url: 'https://open.spotify.com/track/2eXzbWWdRkjVzj1Hb36mik' },
+        { name: 'YouTube', url: 'https://www.youtube.com/watch?v=9vvvnHfwbQw' },
+        { name: 'YouTube Music', url: 'https://music.youtube.com/watch?v=9vvvnHfwbQw' },
+        { name: 'Deezer', url: 'https://www.deezer.com/track/4288934452' },
+        { name: 'TIDAL', url: 'https://tidal.com/track/561545815' },
+        { name: 'Amazon Music', url: 'https://music.amazon.com/tracks/B0HJXZX2F8' },
+        { name: 'SoundCloud', url: 'https://soundcloud.com/jainova-music/amiga-perfecta' },
+        { name: 'KKBOX', url: 'https://www.kkbox.com/tw/tc/song/0kh6NSh4qf_DgFWwe2' },
+        { name: 'iHeart', url: 'https://www.iheart.com/artist/32292757/songs/432885976/' },
+      ],
+    },
+    {
+      title: 'Bailando en el Lujo',
+      cover: 'img/bailando-en-el-lujo.jpg',
+      links: [
+        { name: 'YouTube', url: 'https://www.youtube.com/watch?v=hq_X3DTKNhM' },
+        { name: 'YouTube Music', url: 'https://music.youtube.com/watch?v=hq_X3DTKNhM' },
+        { name: 'Deezer', url: 'https://www.deezer.com/track/4295493632' },
+        { name: 'TIDAL', url: 'https://tidal.com/track/562820808' },
+        { name: 'Amazon Music', url: 'https://music.amazon.com/tracks/B0HKGFBD45' },
+        { name: 'SoundCloud', url: 'https://soundcloud.com/jainova-music/bailando-en-el-lujo' },
+        { name: 'KKBOX', url: 'https://www.kkbox.com/tw/tc/song/GtGY6ZZu-2a5_wFGoT' },
+        { name: 'iHeart', url: 'https://www.iheart.com/artist/32292757/songs/434031236/' },
+      ],
+    },
   ];
 
   const root = document.getElementById('tracks');
@@ -164,11 +198,7 @@
       <img src="${t.cover}" alt="Portada de ${t.title}" loading="lazy">
       <h3>${t.title}</h3>
       <p>J Nova · Sencillo</p>
-      ${t.spotify
-        ? `<a class="btn-sp" href="${t.spotify}" target="_blank" rel="noopener">Escuchar en Spotify</a>`
-        : t.url
-        ? `<a class="btn-sp btn-alt" href="${t.url}" target="_blank" rel="noopener">Escuchar</a>`
-        : `<span class="btn-sp pending">Próximamente</span>`}
+      <div class="plats">${t.links.map(l => `<a class="plat" href="${l.url}" target="_blank" rel="noopener">${l.name}</a>`).join('')}</div>
     `;
     root.appendChild(el);
   });

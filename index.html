@@ -85,6 +85,7 @@
     background: #1db954; color: #04110a; text-decoration: none; font-weight: 500;
     font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px;
   }
+  .btn-sp.btn-alt { background: var(--gold); color: var(--bg); }
   .btn-sp.pending { background: transparent; color: var(--muted); border: 1px dashed var(--line); cursor: default; }
 
   .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
@@ -152,7 +153,7 @@
   // Mientras esté vacío, el botón aparece deshabilitado.
   const TRACKS = [
     { title: 'Amiga Perfecta', cover: 'img/amiga-perfecta.jpg', spotify: 'https://open.spotify.com/track/2eXzbWWdRkjVzj1Hb36mik' },
-    { title: 'Bailando en el Lujo', cover: 'img/bailando-en-el-lujo.jpg', spotify: '' },
+    { title: 'Bailando en el Lujo', cover: 'img/bailando-en-el-lujo.jpg', spotify: '', url: 'https://ditto.fm/bailando-en-el-lujo' },
   ];
 
   const root = document.getElementById('tracks');
@@ -165,7 +166,9 @@
       <p>J Nova · Sencillo</p>
       ${t.spotify
         ? `<a class="btn-sp" href="${t.spotify}" target="_blank" rel="noopener">Escuchar en Spotify</a>`
-        : `<span class="btn-sp pending">Próximamente en Spotify</span>`}
+        : t.url
+        ? `<a class="btn-sp btn-alt" href="${t.url}" target="_blank" rel="noopener">Escuchar</a>`
+        : `<span class="btn-sp pending">Próximamente</span>`}
     `;
     root.appendChild(el);
   });
